@@ -6,13 +6,17 @@ Tengo traccia dei turni da rider — incassi, consegne, mance e bonifici AppetEa
 
 ## Screenshot
 
-| Dashboard | Turni | Nuovo turno |
-|-----------|-------|-------------|
-| ![Dashboard](public/screenshots/storico.png) | ![Storico turni](public/screenshots/storico-turni.png) | ![Nuovo turno](public/screenshots/nuovo-turno.png) |
+| Dashboard | Storico turni | Analitica |
+|-----------|---------------|-----------|
+| ![Dashboard](public/screenshots/storico.png) | ![Storico turni](public/screenshots/storico-turni.png) | ![Analitica](public/screenshots/analitica.png) |
 
-| Bonifici | Analitica |
-|----------|-----------|
-| ![Bonifici](public/screenshots/bonifico.png) | ![Analitica](public/screenshots/analitica.png) |
+| Nuovo turno | Nuovo posto | Bonifici |
+|-------------|-------------|----------|
+| ![Nuovo turno](public/screenshots/nuovo-turno.png) | ![Nuovo posto](public/screenshots/nuovo-turno-posto.png) | ![Bonifici](public/screenshots/bonifico.png) |
+
+| Dropdown tema | Tema chiaro |
+|---------------|-------------|
+| ![Dropdown tema](public/screenshots/dropdown-tema.png) | ![Tema chiaro](public/screenshots/storico-light.png) |
 
 ---
 
