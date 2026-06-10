@@ -11,7 +11,7 @@ import {
   meseDi,
   type Turno,
 } from "@/lib/turni"
-import { Wallet, Pizza, Coins, ShieldMinus, Plus } from "lucide-react"
+import { Wallet, Pizza, Coins, ShieldMinus, Plus, CalendarDays } from "lucide-react"
 import { CustomSelect } from "@/components/ui/custom-select"
 import { cn } from "@/lib/utils"
 
@@ -64,18 +64,6 @@ export function Riepilogo({
   const totaleRitenuta = turniFiltrati.reduce((s, t) => s + ritenutaTurno(t), 0)
   const totaleLordo  = turniFiltrati.reduce((s, t) => s + lordoTurno(t) + t.mance, 0)
 
-  const stats = [
-    {
-      label: mostraLordo ? "Incassato lordo" : "Incassato netto",
-      value: formatEuro(mostraLordo ? totaleLordo : totaleNetto),
-      icon: Wallet,
-      highlight: true,
-    },
-    { label: "Consegne", value: String(totaleConsegne), icon: Pizza },
-    { label: "Mance", value: formatEuro(totaleMance), icon: Coins },
-    { label: "Ritenuta (recuperabile)", value: formatEuro(totaleRitenuta), icon: ShieldMinus },
-  ]
-
   return (
     <div className="flex flex-col gap-3">
       {/* Riga: periodo + toggle lordo/netto + nuovo turno */}
@@ -118,26 +106,64 @@ export function Riepilogo({
         </button>
       </div>
 
-      {/* Stat cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {stats.map((s) => (
-          <Card
-            key={s.label}
-            className={
-              s.highlight
-                ? "border-0 bg-primary text-primary-foreground shadow-lg shadow-primary/30"
-                : "glass border-0"
-            }
-          >
-            <CardContent className="flex flex-col gap-2 py-4">
+      {/* Stat cards — incassato full-width, poi 2×2 */}
+      <div className="grid grid-cols-2 gap-3">
+        {/* Incassato — riga intera */}
+        <Card className="col-span-2 border-0 bg-primary text-primary-foreground shadow-lg shadow-primary/30">
+          <CardContent className="flex items-center justify-between py-4">
+            <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
-                <s.icon className="size-4 opacity-80" />
-                <span className="text-xs font-medium opacity-90">{s.label}</span>
+                <Wallet className="size-4 opacity-80" />
+                <span className="text-xs font-medium opacity-90">
+                  {mostraLordo ? "Incassato lordo" : "Incassato netto"}
+                </span>
               </div>
-              <span className="text-2xl font-bold tracking-tight">{s.value}</span>
-            </CardContent>
-          </Card>
-        ))}
+              <span className="text-3xl font-bold tracking-tight">
+                {formatEuro(mostraLordo ? totaleLordo : totaleNetto)}
+              </span>
+            </div>
+            <div className="flex flex-col items-end gap-1">
+              <CalendarDays className="size-4 opacity-60" />
+              <span className="text-2xl font-bold tracking-tight">{turniFiltrati.length}</span>
+              <span className="text-xs opacity-75">
+                {turniFiltrati.length === 1 ? "turno" : "turni"}
+              </span>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Consegne */}
+        <Card className="glass border-0">
+          <CardContent className="flex flex-col gap-2 py-4">
+            <div className="flex items-center gap-2">
+              <Pizza className="size-4 opacity-80" />
+              <span className="text-xs font-medium text-muted-foreground">Consegne</span>
+            </div>
+            <span className="text-2xl font-bold tracking-tight text-foreground">{totaleConsegne}</span>
+          </CardContent>
+        </Card>
+
+        {/* Mance */}
+        <Card className="glass border-0">
+          <CardContent className="flex flex-col gap-2 py-4">
+            <div className="flex items-center gap-2">
+              <Coins className="size-4 opacity-80" />
+              <span className="text-xs font-medium text-muted-foreground">Mance</span>
+            </div>
+            <span className="text-2xl font-bold tracking-tight text-foreground">{formatEuro(totaleMance)}</span>
+          </CardContent>
+        </Card>
+
+        {/* Ritenuta */}
+        <Card className="glass col-span-2 border-0">
+          <CardContent className="flex items-center justify-between py-4">
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <ShieldMinus className="size-4" />
+              <span className="text-xs font-medium">Ritenuta (recuperabile)</span>
+            </div>
+            <span className="text-base font-bold text-foreground">{formatEuro(totaleRitenuta)}</span>
+          </CardContent>
+        </Card>
       </div>
     </div>
   )

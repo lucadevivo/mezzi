@@ -1,6 +1,6 @@
-# I miei turni 🛵
+# I miei turni
 
-Webapp mobile-first per tracciare i turni di lavoro da rider — incassi, consegne, mance e bonifici. Pensata per uso personale, gira su server locale dietro Cloudflare Tunnel ed è ottimizzata per iPhone.
+Tengo traccia dei turni da rider — incassi, consegne, mance e bonifici AppetEat. Gira sul mio server di casa, accessibile dall'iPhone via Cloudflare Tunnel.
 
 ---
 
@@ -16,29 +16,22 @@ Webapp mobile-first per tracciare i turni di lavoro da rider — incassi, conseg
 
 ---
 
-## Funzionalità
+## Cosa fa
 
-- **Storico turni** — lista filtrata per mese, con toggle netto / lordo
-- **Riepilogo** — incassato totale, consegne, mance e ritenuta del periodo selezionato
-- **Nuovo turno** — form con posto di lavoro, data, orari, fisso, consegne, tariffa e mance; anteprima importo in tempo reale
-- **Bonifici (AppetEat)** — calcolo automatico del bonifico previsto per ogni mese: lordo → ritenuta 20% → netto → wallet già incassato
-- **Analitica** — media giornaliera per giorno della settimana; filtri per posto, giorno e orario; componenti selezionabili (fisso / consegne / mance); toggle netto/lordo per posti con ritenuta
-- **Multi-posto** — supporto a più datori di lavoro con tariffe e ritenuta indipendenti
-- **Admin panel** — creazione account da interfaccia (registrazione pubblica bloccata)
-- **Dark mode** — tema scuro di default, toggle chiaro/scuro
+- **Dashboard** — incassato netto o lordo, n° turni, consegne, mance e ritenuta del periodo selezionato
+- **Storico** — lista turni filtrata per mese, con importo netto o lordo su ogni card
+- **Nuovo turno** — posto di lavoro, data, orari, fisso, consegne, tariffa, mance; calcola il totale mentre compili
+- **Bonifici** — per i posti con ritenuta (AppetEat): calcola lordo → −20% ritenuta → netto → wallet già incassato → bonifico previsto, mese per mese
+- **Analitica** — media per giorno della settimana; filtri per posto/giorno/orario; scegli quali componenti includere (fisso, consegne, mance) e netto o lordo
 
 ---
 
 ## Stack
 
-| Layer | Tecnologia |
-|-------|-----------|
-| Framework | Next.js 15 (App Router) |
-| UI | React 19, Tailwind CSS v4, shadcn/ui |
-| Auth | Better Auth |
-| ORM | Drizzle ORM |
-| Database | PostgreSQL 16 (Docker) |
-| Deploy | Server personale + Cloudflare Tunnel |
+- Next.js 15 App Router, React 19, TypeScript
+- Tailwind CSS v4, shadcn/ui
+- Better Auth (email + password)
+- Drizzle ORM + PostgreSQL 16 (Docker)
 
 ---
 
@@ -46,11 +39,9 @@ Webapp mobile-first per tracciare i turni di lavoro da rider — incassi, conseg
 
 ### Requisiti
 
-- Node.js 20+
-- pnpm
-- Docker (per PostgreSQL)
+- Node.js 20+, pnpm, Docker
 
-### 1. Clona e installa
+### Installazione
 
 ```bash
 git clone https://github.com/lucadevivo/pizza-delivery-app.git
@@ -58,23 +49,12 @@ cd pizza-delivery-app
 pnpm install
 ```
 
-### 2. Configura l'ambiente
-
 ```bash
 cp .env.example .env.local
+# compila .env.local con i tuoi valori
 ```
 
-Modifica `.env.local`:
-
-```env
-DATABASE_URL=postgresql://turni_user:turni_pass@localhost:5433/turni_db
-BETTER_AUTH_URL=http://localhost:3000          # o il tuo dominio pubblico
-BETTER_AUTH_SECRET=<stringa casuale lunga>     # openssl rand -hex 32
-ADMIN_EMAIL=tua@email.com
-SIGNUP_SECRET=<stringa casuale lunga>          # openssl rand -hex 32
-```
-
-### 3. Avvia il database
+### Database
 
 ```bash
 docker run -d \
@@ -84,88 +64,41 @@ docker run -d \
   -e POSTGRES_PASSWORD=turni_pass \
   -p 5433:5432 \
   postgres:16-alpine
-```
 
-### 4. Migrazioni
-
-```bash
 pnpm drizzle-kit push
 ```
 
-### 5. Avvia in sviluppo
+### Avvio
 
 ```bash
-pnpm dev
+pnpm dev        # sviluppo
+pnpm build && pnpm start   # produzione
 ```
 
-Apri [http://localhost:3000](http://localhost:3000) e registra l'account admin al primo accesso.
+Al primo avvio vai su `/sign-up` per creare l'account admin. Dopo di che la registrazione è disabilitata.
 
 ---
 
-## Deploy su server personale
+## Deploy
 
-### Build di produzione
-
-```bash
-pnpm build
-pnpm start
-```
-
-### Con PM2
+Con PM2:
 
 ```bash
-pm2 start "pnpm start" --name turni
-pm2 save
+pm2 start "pnpm start" --name turni && pm2 save
 ```
 
-### Cloudflare Tunnel (accesso da iPhone)
+Con Cloudflare Tunnel per accedere da fuori casa:
 
 ```bash
 cloudflared tunnel --url http://localhost:3000
 ```
 
-Imposta `BETTER_AUTH_URL` al tuo dominio tunnel fisso nel `.env.local`.
+Imposta `BETTER_AUTH_URL` al dominio fisso del tunnel in `.env.local`.
 
 ---
 
-## Sicurezza
+## Note
 
-- Registrazione pubblica disabilitata — solo l'admin può creare account
-- Endpoint `/api/auth/sign-up/email` protetto da secret header (`x-signup-secret`)
-- Header HTTP di sicurezza: `X-Frame-Options`, `X-Content-Type-Options`, `X-XSS-Protection`, `Referrer-Policy`
-- `.env.local` escluso da git
-
----
-
-## Struttura
-
-```
-app/
-  page.tsx              # Home (redirect a /sign-in o app)
-  sign-in/              # Login
-  sign-up/              # Redirect a sign-in (disabilitata)
-  admin/                # Panel admin (solo ADMIN_EMAIL)
-  actions/              # Server actions (turni, posti, wallet, admin)
-  api/auth/             # Better Auth handler
-
-components/
-  app-shell.tsx         # Layout principale, state globale
-  riepilogo.tsx         # Dashboard con riepilogo del periodo
-  storico-turni.tsx     # Lista turni filtrata
-  form-turno.tsx        # Form aggiunta turno
-  bonifico-appeteat.tsx # Calcolo bonifici con ritenuta
-  analitica.tsx         # Grafici e medie per giorno
-  ui/
-    custom-select.tsx   # Select mobile-friendly (position:fixed)
-
-lib/
-  auth.ts               # Config Better Auth
-  db/                   # Drizzle ORM + schema
-  turni.ts              # Logica calcoli (netto/lordo/ritenuta)
-```
-
----
-
-## Licenza
-
-Progetto personale — nessuna licenza.
+- Registrazione pubblica bloccata via middleware — solo l'admin può creare account dall'area admin
+- Header HTTP di sicurezza inclusi nel config di Next.js
+- `.env.local` non viene mai committato

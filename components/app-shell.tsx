@@ -83,7 +83,7 @@ export function AppShell({
 
   return (
     <main className="min-h-screen">
-      <header className="glass-strong sticky top-0 z-20 border-0 border-b border-border/40">
+      <header className="glass-overlay sticky top-0 z-20 border-0 border-b border-border/40">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-secondary">
@@ -182,7 +182,7 @@ export function AppShell({
       {/* Overlay nuovo turno */}
       {formAperto && (
         <div className="fixed inset-0 z-50 flex flex-col bg-background/80 backdrop-blur-sm">
-          <div className="glass-strong sticky top-0 z-10 border-0 border-b border-border/40">
+          <div className="glass-overlay sticky top-0 z-10 border-0 border-b border-border/40">
             <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4 sm:px-6">
               <h2 className="text-base font-bold text-foreground">Nuovo turno</h2>
               <Button
