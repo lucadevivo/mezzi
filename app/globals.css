@@ -129,14 +129,23 @@
   body {
     @apply text-foreground;
     background-color: var(--background);
+    /* Niente background-image qui: il gradiente è su .app-bg (elemento fixed).
+       background-attachment:fixed su body blocca backdrop-filter su iOS Safari. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Sfondo gradiente fisso — separato dal body così backdrop-filter funziona su iOS */
+  .app-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--background);
     background-image:
       radial-gradient(120% 80% at 5% 0%,   color-mix(in oklch, var(--primary) 18%, transparent), transparent 55%),
       radial-gradient(100% 70% at 95% 0%,  color-mix(in oklch, var(--accent)  16%, transparent), transparent 55%),
       radial-gradient(130% 95% at 50% 105%, color-mix(in oklch, var(--chart-4) 14%, transparent), transparent 60%),
       radial-gradient(90%  65% at 80% 55%, color-mix(in oklch, var(--chart-2) 10%, transparent), transparent 55%);
-    background-attachment: fixed;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
   html {
     @apply font-sans;
@@ -153,8 +162,7 @@
 */
 [data-slot="dropdown-menu-content"] {
   background: color-mix(in oklch, var(--card) 78%, transparent);
-  backdrop-filter: blur(32px) saturate(200%) brightness(1.03);
-  -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(1.03);
+  @apply backdrop-blur-xl backdrop-saturate-200;
   border: 1px solid color-mix(in oklch, white 55%, transparent) !important;
   box-shadow:
     0 24px 56px -12px oklch(0 0 0 / 28%),
@@ -207,11 +215,11 @@
       inset 0 1.5px 0 0 color-mix(in oklch, white 16%, transparent);
   }
 
-  /* Header sticky e modal header: frosted glass visibile, testo sotto illeggibile */
+  /* Header sticky e modal header.
+     backdrop-filter applicato via classe Tailwind nel JSX (backdrop-blur-2xl)
+     per evitare il bug di iOS Safari con backdrop-filter in CSS custom. */
   .glass-overlay {
     background: color-mix(in oklch, var(--card) 68%, transparent);
-    backdrop-filter: blur(40px) saturate(200%) brightness(1.03);
-    -webkit-backdrop-filter: blur(40px) saturate(200%) brightness(1.03);
     border: 1px solid color-mix(in oklch, white 60%, transparent);
     border-radius: var(--radius);
     box-shadow:
@@ -235,8 +243,7 @@
     overscroll-behavior: contain;
     touch-action: pan-y;
     background: color-mix(in oklch, var(--card) 78%, transparent);
-    backdrop-filter: blur(32px) saturate(200%) brightness(1.03);
-    -webkit-backdrop-filter: blur(32px) saturate(200%) brightness(1.03);
+    @apply backdrop-blur-xl backdrop-saturate-200;
     border: 1px solid color-mix(in oklch, white 55%, transparent);
     box-shadow:
       0 24px 56px -12px oklch(0 0 0 / 28%),

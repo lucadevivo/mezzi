@@ -30,6 +30,7 @@ export default function RootLayout({
   return (
     <html lang="it" className="bg-background" suppressHydrationWarning>
       <body className="font-sans antialiased">
+        <div className="app-bg" aria-hidden="true" />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

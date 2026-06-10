@@ -6,13 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+import { CustomSelect } from "@/components/ui/custom-select"
 import {
   ALIQUOTA_RITENUTA,
   lordoTurno,
@@ -150,22 +144,12 @@ export function FormTurno({ posti, onAdd, onAddPosto }: Props) {
           <div className="flex flex-col gap-2">
             <Label htmlFor="posto">Posto di lavoro</Label>
             <div className="flex gap-2">
-              <Select value={postoId} onValueChange={selezionaPosto}>
-                <SelectTrigger id="posto" className="flex-1">
-                  <SelectValue placeholder="Scegli un posto">
-                    {(value: string) =>
-                      posti.find((p) => p.id === value)?.nome ?? "Scegli un posto"
-                    }
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent>
-                  {posti.map((p) => (
-                    <SelectItem key={p.id} value={p.id}>
-                      {p.nome}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <CustomSelect
+                value={postoId}
+                onChange={selezionaPosto}
+                options={posti.map((p) => ({ value: p.id, label: p.nome }))}
+                className="flex-1"
+              />
               <Button
                 type="button"
                 variant="outline"
