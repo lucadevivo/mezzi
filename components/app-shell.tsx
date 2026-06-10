@@ -181,7 +181,7 @@ export function AppShell({
 
       {/* Overlay nuovo turno */}
       {formAperto && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-background/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex flex-col bg-background/60 backdrop-blur-xl">
           <div className="glass-overlay sticky top-0 z-10 border-0 border-b border-border/40">
             <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4 sm:px-6">
               <h2 className="text-base font-bold text-foreground">Nuovo turno</h2>

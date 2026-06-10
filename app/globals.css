@@ -54,31 +54,31 @@
 }
 
 :root {
-  --background: oklch(0.985 0.012 80);
-  --foreground: oklch(0.22 0.03 40);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.03 40);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.03 40);
-  --primary: oklch(0.53 0.23 25);
-  --primary-foreground: oklch(0.98 0.01 80);
-  --secondary: oklch(0.94 0.025 85);
-  --secondary-foreground: oklch(0.32 0.05 40);
-  --muted: oklch(0.94 0.018 82);
-  --muted-foreground: oklch(0.50 0.04 50);
-  --accent: oklch(0.68 0.16 68);
-  --accent-foreground: oklch(0.22 0.03 40);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.88 0.02 78);
-  --input: oklch(0.88 0.02 78);
-  --ring: oklch(0.53 0.23 25);
-  --chart-1: oklch(0.53 0.23 25);
-  --chart-2: oklch(0.68 0.16 68);
-  --chart-3: oklch(0.58 0.12 140);
-  --chart-4: oklch(0.63 0.13 48);
-  --chart-5: oklch(0.43 0.09 30);
-  --radius: 0.9375rem; /* 15px — più iOS */
-  --sidebar: oklch(0.985 0 0);
+  --background: oklch(0.97 0.008 60);
+  --foreground: oklch(0.25 0.02 45);
+  --card: oklch(0.99 0.004 60);
+  --card-foreground: oklch(0.25 0.02 45);
+  --popover: oklch(0.99 0.004 60);
+  --popover-foreground: oklch(0.25 0.02 45);
+  --primary: oklch(0.48 0.13 28);
+  --primary-foreground: oklch(0.98 0.005 60);
+  --secondary: oklch(0.93 0.014 65);
+  --secondary-foreground: oklch(0.35 0.03 45);
+  --muted: oklch(0.93 0.010 65);
+  --muted-foreground: oklch(0.55 0.025 50);
+  --accent: oklch(0.91 0.018 65);
+  --accent-foreground: oklch(0.30 0.025 45);
+  --destructive: oklch(0.55 0.18 25);
+  --border: oklch(0.88 0.010 65);
+  --input: oklch(0.88 0.010 65);
+  --ring: oklch(0.48 0.13 28);
+  --chart-1: oklch(0.48 0.13 28);
+  --chart-2: oklch(0.62 0.10 55);
+  --chart-3: oklch(0.55 0.09 140);
+  --chart-4: oklch(0.60 0.09 50);
+  --chart-5: oklch(0.42 0.07 30);
+  --radius: 0.9375rem;
+  --sidebar: oklch(0.97 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
@@ -130,10 +130,10 @@
     @apply text-foreground;
     background-color: var(--background);
     background-image:
-      radial-gradient(120% 80% at 5% 0%,   color-mix(in oklch, var(--primary) 35%, transparent), transparent 55%),
-      radial-gradient(100% 70% at 95% 0%,  color-mix(in oklch, var(--accent)  38%, transparent), transparent 55%),
-      radial-gradient(130% 95% at 50% 105%, color-mix(in oklch, var(--chart-4) 30%, transparent), transparent 60%),
-      radial-gradient(90%  65% at 80% 55%, color-mix(in oklch, var(--chart-2) 22%, transparent), transparent 55%);
+      radial-gradient(120% 80% at 5% 0%,   color-mix(in oklch, var(--primary) 18%, transparent), transparent 55%),
+      radial-gradient(100% 70% at 95% 0%,  color-mix(in oklch, var(--accent)  16%, transparent), transparent 55%),
+      radial-gradient(130% 95% at 50% 105%, color-mix(in oklch, var(--chart-4) 14%, transparent), transparent 60%),
+      radial-gradient(90%  65% at 80% 55%, color-mix(in oklch, var(--chart-2) 10%, transparent), transparent 55%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -145,6 +145,27 @@
     /* scroll fluido su iOS */
     -webkit-overflow-scrolling: touch;
   }
+}
+
+/*
+  Stili fuori da @layer — hanno priorità su tutto il CSS stratificato (incluso Tailwind).
+  Usato per override di componenti con bg-* hardcoded.
+*/
+[data-slot="dropdown-menu-content"] {
+  background: color-mix(in oklch, var(--card) 96%, transparent);
+  backdrop-filter: blur(72px) saturate(220%) brightness(1.04);
+  -webkit-backdrop-filter: blur(72px) saturate(220%) brightness(1.04);
+  border: 1px solid color-mix(in oklch, white 55%, transparent) !important;
+  box-shadow:
+    0 24px 56px -12px oklch(0 0 0 / 28%),
+    inset 0 1.5px 0 0 color-mix(in oklch, white 80%, transparent);
+}
+.dark [data-slot="dropdown-menu-content"] {
+  background: color-mix(in oklch, var(--card) 97%, transparent);
+  border: 1px solid color-mix(in oklch, white 16%, transparent) !important;
+  box-shadow:
+    0 24px 56px -12px oklch(0 0 0 / 70%),
+    inset 0 1.5px 0 0 color-mix(in oklch, white 14%, transparent);
 }
 
 @layer utilities {
