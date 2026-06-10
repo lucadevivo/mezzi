@@ -119,7 +119,7 @@ export function CustomSelect({
         <div
           ref={dropdownRef}
           role="listbox"
-          className="custom-select-dropdown fixed z-[9999] rounded-2xl py-1 animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 duration-150"
+          className="custom-select-dropdown backdrop-blur-xl backdrop-saturate-200 fixed z-[9999] rounded-2xl py-1 animate-in fade-in-0 zoom-in-95 slide-in-from-top-1 duration-150"
           style={{
             top: pos.top,
             left: pos.left,

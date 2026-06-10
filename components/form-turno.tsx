@@ -17,7 +17,7 @@ import {
   type Posto,
   type Turno,
 } from "@/lib/turni"
-import { Plus, Clock, Store } from "lucide-react"
+import { Plus, Minus, Clock, Store } from "lucide-react"
 
 type Props = {
   posti: Posto[]
@@ -154,10 +154,10 @@ export function FormTurno({ posti, onAdd, onAddPosto }: Props) {
                 type="button"
                 variant="outline"
                 size="icon"
-                aria-label="Aggiungi posto di lavoro"
+                aria-label={nuovoPostoOpen ? "Chiudi nuovo posto" : "Aggiungi posto di lavoro"}
                 onClick={() => setNuovoPostoOpen((v) => !v)}
               >
-                <Plus className="size-4" />
+                {nuovoPostoOpen ? <Minus className="size-4" /> : <Plus className="size-4" />}
               </Button>
             </div>
           </div>
