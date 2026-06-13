@@ -72,19 +72,6 @@ export function Analitica({ turni, posti }: Props) {
     ...orariAppeteat.map((o) => ({ value: o, label: o })),
   ], [orariAppeteat])
 
-  // Quando è selezionato un posto specifico, le consegne vengono contate
-  // come numero puro (non moltiplicate per la tariffa).
-  // Con "tutti i posti" si usano gli euro (tariffe diverse tra posti).
-  const consegneIsCount = postoFiltro !== ""
-
-  // True solo quando l'unica metrica selezionata è il conteggio consegne
-  const isCountMode = consegneIsCount && inclConsegne && !inclFisso && !inclMance
-
-  const formatVal = (n: number) =>
-    isCountMode
-      ? n.toLocaleString("it-IT", { maximumFractionDigits: 1 })
-      : formatEuro(n)
-
   const turniFiltrati = useMemo(() => {
     return turni.filter((t) => {
       if (postoFiltro && t.postoId !== postoFiltro) return false
@@ -104,13 +91,9 @@ export function Analitica({ turni, posti }: Props) {
       const aliquota = (t.ritenuta && isNetto) ? ALIQUOTA_RITENUTA : 0
       let v = 0
       if (inclFisso) v += t.fisso * (1 - aliquota)
-      if (inclConsegne) {
-        if (consegneIsCount) {
-          v += t.consegne                                            // conteggio puro
-        } else {
-          v += t.consegne * t.tariffaConsegna * (1 - aliquota)      // valore in €
-        }
-      }
+      // Le consegne valgono sempre in € usando la tariffa effettiva di quel
+      // turno (quanto è stato pagato quel giorno), mai un default o un conteggio.
+      if (inclConsegne) v += t.consegne * t.tariffaConsegna * (1 - aliquota)
       if (inclMance) v += t.mance  // le mance non hanno ritenuta
       perData.set(t.data, (perData.get(t.data) ?? 0) + v)
     }
@@ -133,7 +116,7 @@ export function Analitica({ turni, posti }: Props) {
         giorni: v?.giorni ?? 0,
       }
     }).filter((g) => g.giorni > 0)
-  }, [turniFiltrati, inclFisso, inclConsegne, inclMance, isNetto, consegneIsCount])
+  }, [turniFiltrati, inclFisso, inclConsegne, inclMance, isNetto])
 
   const max = useMemo(() => Math.max(0, ...gruppi.map((g) => g.media ?? 0)), [gruppi])
 
@@ -145,14 +128,14 @@ export function Analitica({ turni, posti }: Props) {
   const labelAnalisi = useMemo(() => {
     const parti = [
       inclFisso ? "fisso" : null,
-      inclConsegne ? (consegneIsCount ? "consegne (n°)" : "consegne (€)") : null,
+      inclConsegne ? "consegne" : null,
       inclMance ? "mance" : null,
     ].filter(Boolean).join(" + ") || "—"
-    if (hasTurniConRitenuta && (inclFisso || (!consegneIsCount && inclConsegne))) {
+    if (hasTurniConRitenuta && (inclFisso || inclConsegne)) {
       return `${parti} · ${isNetto ? "netto" : "lordo"}`
     }
     return parti
-  }, [inclFisso, inclConsegne, inclMance, isNetto, hasTurniConRitenuta, consegneIsCount])
+  }, [inclFisso, inclConsegne, inclMance, isNetto, hasTurniConRitenuta])
 
   if (turni.length === 0) {
     return (
@@ -234,7 +217,7 @@ export function Analitica({ turni, posti }: Props) {
             <div className="flex flex-wrap gap-2">
               {([
                 { key: "fisso",    label: "Fisso",         active: inclFisso,    toggle: () => setInclFisso((v) => !v) },
-                { key: "consegne", label: consegneIsCount ? "Consegne (n°)" : "Consegne (€)", active: inclConsegne, toggle: () => setInclConsegne((v) => !v) },
+                { key: "consegne", label: "Consegne", active: inclConsegne, toggle: () => setInclConsegne((v) => !v) },
                 { key: "mance",    label: "Mance",         active: inclMance,    toggle: () => setInclMance((v) => !v) },
               ] as const).map(({ key, label, active, toggle }) => (
                 <button
@@ -268,7 +251,7 @@ export function Analitica({ turni, posti }: Props) {
                 Miglior giorno · {labelAnalisi}
               </span>
               <span className="text-base font-bold text-foreground">
-                {migliore.nome} · {formatVal(migliore.media ?? 0)}
+                {migliore.nome} · {formatEuro(migliore.media ?? 0)}
               </span>
               <span className="text-xs text-muted-foreground">
                 media su {migliore.giorni}{" "}
@@ -303,7 +286,7 @@ export function Analitica({ turni, posti }: Props) {
                   <div className="flex items-center justify-between text-sm">
                     <span className="font-medium text-foreground">{g.nome}</span>
                     <span className={isMax ? "font-bold text-primary" : "font-medium text-foreground"}>
-                      {formatVal(g.media ?? 0)}
+                      {formatEuro(g.media ?? 0)}
                     </span>
                   </div>
                   <div className="h-2.5 w-full overflow-hidden rounded-full bg-secondary">
