@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { createPortal } from "react-dom"
 import { Check, ChevronDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -114,8 +115,12 @@ export function CustomSelect({
         </button>
       </div>
 
-      {/* Dropdown — position:fixed per sfuggire a overflow e stacking context */}
-      {open && (
+      {/* Dropdown via Portal su document.body: indispensabile perché un
+          antenato con backdrop-filter (.glass/.glass-strong) crea un containing
+          block per i figli position:fixed — su iOS Safari la tendina finirebbe
+          fuori schermo. Il portal la sposta fuori dalla card → fixed torna
+          relativo al viewport e le coordinate di getBoundingClientRect sono corrette. */}
+      {open && createPortal(
         <div
           ref={dropdownRef}
           role="listbox"
@@ -161,7 +166,8 @@ export function CustomSelect({
               {opt.value === value && <Check className="size-4 shrink-0" />}
             </button>
           ))}
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   )
