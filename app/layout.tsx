@@ -8,16 +8,19 @@ export const metadata: Metadata = {
   description: 'Registra e tieni traccia dei tuoi turni da portapizze: fisso, consegne e mance.',
   icons: {
     icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-light-v2-32x32.png', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-v2-32x32.png', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon-v2.svg', type: 'image/svg+xml' },
     ],
-    apple: '/apple-icon.png',
+    apple: '/apple-icon-v2.png',
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#c23b22',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f4ef' },
+    { media: '(prefers-color-scheme: dark)', color: '#171717' },
+  ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,
