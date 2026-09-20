@@ -19,17 +19,21 @@ async function getUserId() {
 // Garantisce che l'utente abbia i posti predefiniti al primo accesso
 async function assicuraPostiDefault(userId: string) {
   const esistenti = await db
-    .select({ id: posti.id })
+    .select({ nome: posti.nome })
     .from(posti)
     .where(eq(posti.userId, userId))
 
-  const idEsistenti = new Set(esistenti.map((p) => p.id))
-  const mancanti = POSTI_DEFAULT.filter((p) => !idEsistenti.has(p.id))
+  // Il confronto è sul nome, non sull'id: l'id di POSTI_DEFAULT è fisso ed è la chiave
+  // primaria della tabella, quindi lo può avere un utente solo.
+  const nomiEsistenti = new Set(esistenti.map((p) => p.nome))
+  const mancanti = POSTI_DEFAULT.filter((p) => !nomiEsistenti.has(p.nome))
 
   if (mancanti.length > 0) {
     await db.insert(posti).values(
       mancanti.map((p) => ({
-        id: p.id,
+        // Un id per utente: con quello fisso il secondo utente andava in conflitto sulla
+        // primary key, l'azione falliva e la schermata "Nuovo turno" restava vuota.
+        id: `${userId}-${p.id}`,
         userId,
         nome: p.nome,
         fissoDefault: p.fissoDefault,

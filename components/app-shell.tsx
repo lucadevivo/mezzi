@@ -48,7 +48,10 @@ export function AppShell({
     "turni",
     getTurni,
   )
-  const { data: posti = [] } = useSWR<Posto[]>("posti", getPosti)
+  const { data: posti = [], error: errorePosti } = useSWR<Posto[]>(
+    "posti",
+    getPosti,
+  )
   const { data: wallet = {} } = useSWR<Record<string, number>>(
     "wallet",
     getWallet,
@@ -199,12 +202,20 @@ export function AppShell({
           </div>
           <div className="flex-1 overflow-y-auto">
             <div className="mx-auto max-w-3xl px-4 py-5 sm:px-6">
-              {posti.length > 0 && (
+              {posti.length > 0 ? (
                 <FormTurno
                   posti={posti}
                   onAdd={aggiungiTurno}
                   onAddPosto={aggiungiPosto}
                 />
+              ) : (
+                // Senza posti il form non ha niente da mostrare: dirlo, invece di
+                // lasciare una schermata vuota con il solo titolo.
+                <p className="py-12 text-center text-sm text-muted-foreground">
+                  {errorePosti
+                    ? "Non riesco a caricare i posti di lavoro. Riprova tra poco."
+                    : "Caricamento posti di lavoro..."}
+                </p>
               )}
             </div>
           </div>

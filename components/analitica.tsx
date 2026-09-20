@@ -34,7 +34,10 @@ export function Analitica({ turni, posti }: Props) {
   // Netto (true) = applica ritenuta sui turni AppetEat; Lordo (false) = non applicarla
   const [isNetto, setIsNetto] = useState(true)
 
-  const mostraOrarioFiltro = postoFiltro === "appeteat"
+  // La fascia oraria ha senso solo su un posto specifico: mescolare gli orari di
+  // posti diversi non dice niente. Prima era legata all'id fisso "appeteat", che
+  // esiste solo per il primo utente.
+  const mostraOrarioFiltro = postoFiltro !== ""
 
   const cambiaPostoFiltro = (v: string) => {
     setPostoFiltro(v)
@@ -47,15 +50,15 @@ export function Analitica({ turni, posti }: Props) {
     return turni.some((t) => t.postoId === postoFiltro && t.ritenuta)
   }, [turni, postoFiltro])
 
-  const orariAppeteat = useMemo(() => {
+  const orariPosto = useMemo(() => {
     const s = new Set<string>()
     for (const t of turni) {
-      if (t.postoId === "appeteat" && t.oraInizio) {
+      if (t.postoId === postoFiltro && t.oraInizio) {
         s.add(t.oraFine ? `${t.oraInizio} – ${t.oraFine}` : t.oraInizio)
       }
     }
     return Array.from(s).sort()
-  }, [turni])
+  }, [turni, postoFiltro])
 
   const postoOptions = useMemo(() => [
     { value: "", label: "Tutti i posti" },
@@ -69,8 +72,8 @@ export function Analitica({ turni, posti }: Props) {
 
   const orarioOptions = useMemo(() => [
     { value: "", label: "Tutti gli orari" },
-    ...orariAppeteat.map((o) => ({ value: o, label: o })),
-  ], [orariAppeteat])
+    ...orariPosto.map((o) => ({ value: o, label: o })),
+  ], [orariPosto])
 
   const turniFiltrati = useMemo(() => {
     return turni.filter((t) => {
