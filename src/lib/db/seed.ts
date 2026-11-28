@@ -44,9 +44,9 @@ const VEHICLES = [
     name: 'Fiat 500',
     type: 'car',
     fuelType: 'benzina',
-    // Fiat 500 1.2 Lounge, benzina: combinato di libretto 5,10 l/100km = 19,6 km/l.
+    // Fiat 500 1.2 Lounge, benzina: libretto 19,6 km/l, ma i dati reali dei proprietari stanno a ~14 (28/11/2026).
     // Serbatoio 35 l, confermato da libretto.
-    declaredConsumptionKmL: 19.6,
+    declaredConsumptionKmL: 14,
     tankCapacityL: 35,
     discrepancyThresholdKm: 5,
     color: '#c9682f',
